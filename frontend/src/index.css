@@ -2,62 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-/* --- Global Modern Dark Theme --- */
-html, body {
-  @apply bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#0f172a] text-gray-200 min-h-screen;
+/* --- Global Black, Violet & Green Theme --- */
+html,
+body {
+  @apply bg-gradient-to-b from-black via-[#0a0a0a] to-[#1a1a1a] text-gray-100 min-h-screen;
   font-family: 'Inter', system-ui, sans-serif;
 }
 
+/* Center container */
 .container {
   @apply max-w-6xl mx-auto p-6;
 }
 
-/* Card style (neumorphic glow) */
+/* Card look: dark glass + violet border glow */
 .card {
-  @apply bg-[#1e293b]/60 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-lg
-         transition-transform hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(99,102,241,0.25)];
-  /* extra contrast & readability tweaks */
-  background-color: rgba(30, 41, 59, 0.8);
-  color: #e2e8f0; /* light gray text */
+  @apply bg-[#111] bg-opacity-80 border border-violet-600/40 rounded-2xl p-6 shadow-lg hover:shadow-violet-600/20 transition;
 }
 
-
-/* Primary buttons */
+/* Violet primary buttons */
 .btn-primary {
-  @apply bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-4 py-2 rounded-xl font-medium shadow-md hover:shadow-[0_0_15px_rgba(139,92,246,0.5)] transition;
+  @apply bg-gradient-to-r from-violet-600 to-violet-400 text-white font-semibold rounded-lg px-5 py-2 shadow-md hover:opacity-90 transition;
 }
 
-/* Secondary buttons */
+/* Transparent / outlined buttons with green accent */
 .btn-secondary {
-  @apply border border-indigo-400/40 text-indigo-300 hover:bg-indigo-400/10 px-4 py-2 rounded-xl font-medium transition;
+  @apply border border-green-500/60 text-green-400 hover:bg-green-500/10 px-5 py-2 rounded-lg font-semibold transition;
 }
 
-/* Inputs */
+/* Inputs with violet focus */
 input {
-  @apply bg-[#0f172a]/50 border border-white/10 rounded-lg p-2 text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none;
+  @apply bg-[#1a1a1a] border border-violet-600/50 text-gray-100 rounded-lg p-2 focus:ring-2 focus:ring-green-500 focus:outline-none;
 }
 
-/* Table */
+/* Table with green accents */
 .table-header {
-  @apply bg-indigo-500/10 text-indigo-300 uppercase text-xs tracking-wider;
-}
-.table-cell {
-  @apply p-3 border-b border-gray-700/50;
+  @apply bg-green-600/10 text-green-400 uppercase text-xs tracking-wider;
 }
 
+.table-cell {
+  @apply p-3 border-b border-violet-700/30;
+}
+
+/* Subtle background light streaks with violet and green */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 30% 30%, rgba(99,102,241,0.15), transparent 40%),
-              radial-gradient(circle at 70% 70%, rgba(168,85,247,0.15), transparent 40%);
+  background: radial-gradient(circle at 25% 20%, rgba(139, 92, 246, 0.08), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.06), transparent 50%);
   z-index: -1;
-}
-
-.block-hash {
-  @apply font-mono text-sm break-all text-indigo-200;
-}
-
-.block-meta {
-  @apply text-xs text-gray-400 mt-2 flex justify-between;
 }

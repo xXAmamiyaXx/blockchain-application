@@ -15,10 +15,10 @@ function TransactionForm({ onCreated }) {
 
   return (
     <form onSubmit={submit} className="card grid md:grid-cols-3 gap-3 mb-6">
-      <input value={sender} onChange={e=>setSender(e.target.value)} placeholder="Sender" className="p-2 border rounded-lg" required />
-      <input value={receiver} onChange={e=>setReceiver(e.target.value)} placeholder="Receiver" className="p-2 border rounded-lg" required />
+      <input value={sender} onChange={e => setSender(e.target.value)} placeholder="Sender" className="p-2 border rounded-lg" required />
+      <input value={receiver} onChange={e => setReceiver(e.target.value)} placeholder="Receiver" className="p-2 border rounded-lg" required />
       <div className="flex gap-2">
-        <input value={amount} onChange={e=>setAmount(e.target.value)} type="number" step="0.01" placeholder="Amount" className="p-2 border rounded-lg flex-1 text-black" required />
+        <input value={amount} onChange={e => setAmount(e.target.value)} type="number" step="0.01" placeholder="Amount" className="p-2 border rounded-lg flex-1 text-black" required />
         <button className="btn-primary">Add</button>
       </div>
     </form>
@@ -40,7 +40,7 @@ export default function Transactions() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-6 text-indigo-700">Transactions</h1>
+      <h1 className="text-3xl font-bold mb-6 text-violet-400">Transactions</h1>
       <TransactionForm onCreated={fetchPending} />
       <div className="card overflow-x-auto">
         <h2 className="text-lg font-semibold mb-3">Pending Transactions</h2>
@@ -65,8 +65,8 @@ export default function Transactions() {
                   <td className="table-cell">{t.id}</td>
                   <td className="table-cell">{t.sender}</td>
                   <td className="table-cell">{t.receiver}</td>
-                  <td className="table-cell text-indigo-700 font-medium">{Number(t.amount).toFixed(2)}</td>
-                  <td className="table-cell text-gray-600">{new Date(t.timestamp).toLocaleString()}</td>
+                  <td className="table-cell text-violet-400 font-medium">{Number(t.amount).toFixed(2)}</td>
+                  <td className="table-cell text-white-600">{new Date(t.timestamp).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>

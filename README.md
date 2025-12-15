@@ -18,10 +18,10 @@ Users can:
 
 | Layer | Technology | Description |
 |-------|-------------|-------------|
-| **Frontend** | React + Vite + TailwindCSS | Responsive UI with gradient dark theme |
+| **Frontend** | React + Vite + TailwindCSS | Responsive UI with violet/green dark theme |
 | **Backend** | Laravel 12 (PHP 8.3) | API server handling blockchain logic |
 | **Database** | PostgreSQL 15 | Stores blocks, transactions, and links |
-| **Containerization** | Docker & Docker Compose | Unified environment for backend, frontend, and DB |
+| **Containerization** | Docker & Docker Compose | Cross-platform environment (Windows, Mac, Linux) |
 
 ---
 
@@ -145,13 +145,18 @@ Example Response:
 
 ### 🎨 Theme
 
-* Dark indigo-purple gradient background
-* Frosted-glass cards
-* Neon-style glowing hover effects
+* Dark black gradient background with violet and green accents
+* Frosted-glass cards with violet borders
+* Violet primary buttons and green secondary buttons
+* Modern, vibrant color palette with smooth transitions
 
 ---
 
 ## 🐳 Docker Setup
+
+**Cross-Platform Compatible**: Works on Windows, macOS (Intel & Apple Silicon), and Linux.
+
+For detailed platform-specific instructions, see [DOCKER_SETUP.md](DOCKER_SETUP.md).
 
 ### 1️⃣ Build & Run All Services
 
@@ -161,7 +166,7 @@ docker compose up --build
 
 * Backend API → [http://localhost:8000](http://localhost:8000)
 * Frontend UI → [http://localhost:5173](http://localhost:5173)
-* PostgreSQL → Port 5432 (user/pass from `.env`)
+* PostgreSQL → Port 5433 (mapped from container's 5432)
 
 ### 2️⃣ Stop Containers
 
@@ -172,11 +177,14 @@ docker compose down
 ### 3️⃣ Useful Commands
 
 ```bash
+# Rebuild frontend after changes
+docker compose up --build -d frontend
+
 # Run migrations manually
-docker exec -it blockchain-backend php artisan migrate
+docker exec -it blockchain-app-backend php artisan migrate
 
 # Enter backend shell
-docker exec -it blockchain-backend bash
+docker exec -it blockchain-app-backend bash
 
 # View logs
 docker compose logs -f
@@ -238,7 +246,7 @@ This demonstrates the core blockchain concept of **immutability**.
 
 ## 🧾 Credits
 
-Developed by: **Giancarlo D. Nonato -- (4ITSE01)**
+Developed by: **Avrielle Cruz -- (4ITMAGD01)**
 Trinity University of Asia – Individual Project 2
 Course: **Information Assurance and Security 2**
 
